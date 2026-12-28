@@ -1,0 +1,4 @@
+// Capturas de los menús: node tests/e2e/screens.mjs [ancho x alto] [tactil]
+import { open } from './lib.mjs'; const [w, h] = (process.argv[2] ?? '1280x720').split('x').map(Number), touch = process.argv[3] === 'tactil'; const tag = `ui${w}`; const T = await open({ tag, size: [w, h], touch }); const { p } = T; await p.waitForTimeout(700); await T.shot('inicio');
+const only = process.env.SOLO?.split(','); for (const s of ['jugar', 'historia', 'diario', 'personajes', 'estilo', 'logros', 'ranking', 'ajustes'].filter((k) => !only || only.includes(k))) { await p.evaluate((s) => window.__TS.app && window.__TS.S.setState({ screen: s }), s); await p.waitForTimeout(500); await T.shot(s); }
+if (!only || only.includes('mision')) { await p.evaluate(() => window.__TS.S.setState({ screen: 'jugar' })); await p.getByRole('button', { name: 'Buscar misión' }).click(); await p.waitForTimeout(400); await T.shot('mision'); } console.log(tag, T.uniq()); await T.b.close();

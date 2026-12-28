@@ -1,0 +1,8 @@
+// Capturas de la interfaz en partida: node tests/e2e/panels.mjs [ancho x alto] [tactil]
+import { open } from './lib.mjs'; const [w, h] = (process.argv[2] ?? '1280x720').split('x').map(Number), touch = process.argv[3] === 'tactil'; const T = await open({ tag: `pn${w}`, size: [w, h], touch }); const { p } = T;
+await p.evaluate(() => { const { g, generateMission } = window.__TS; g.start(generateMission(g.net, { seed: 5, gender: 'mujer', profile: 'estudiante', difficulty: 'normal', origin: 'PSU' })); }); await p.waitForTimeout(1500); await T.shot('plaza');
+const ev = (f, a) => p.evaluate(f, a); const only = process.env.SOLO?.split(','); const step = async (n, f, close = true) => { if (only && !only.includes(n)) return; await ev(f); await p.waitForTimeout(700); await T.shot(n); if (close) await ev(() => window.__TS.g.closePanel()); };
+await step('celular', () => window.__TS.g.openPhone()); await step('mapa', () => window.__TS.g.openPanel('mapa')); await step('pausa', () => window.__TS.g.openPanel('pausa'));
+await step('recarga', () => window.__TS.g.openPanel('recarga')); await step('tienda', () => { const g = window.__TS.g; window.__TS.S.setState({ shop: { name: 'Tinto de Doña Blanca', kind: 'tinto', items: ['tinto', 'empanada', 'sombrilla', 'fruta'], factor: 1 } }); g.openPanel('tienda'); });
+await step('evento', () => { const g = window.__TS.g; g.vit.give('tinto', 2); g.vit.give('sombrilla', 1); for (const e of ['vendedor', 'musico', 'fila', 'tarjeta', 'hurto', 'obra', 'aguacero']) { g.director.fire(e); if (window.__TS.S.getState().card) break; } }, false);
+await step('resultado', () => window.__TS.g.finish(true, 'llegada'), false); console.log(T.tag ?? w, T.uniq()); await T.b.close();

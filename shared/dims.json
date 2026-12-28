@@ -1,0 +1,21 @@
+{
+  "scale": 8,
+  "road": {
+    "median": 3.2, "stopLane": 4.8, "passLane": 8.2, "busEdge": 10.0, "sepEnd": 10.6,
+    "carLanes": [12.2, 15.3], "curb": 16.9, "bikeStart": 17.2, "bikeEnd": 19.0,
+    "walkStart": 19.0, "walkEnd": 24.0, "build": 24.4, "walkY": 0.16
+  },
+  "bus": {
+    "halfW": 1.45, "floorY": 0.9, "ceilY": 3.05, "roofY": 3.35, "wall": 0.09,
+    "secA": [0, 10.5], "joint": 1.1, "secB": [11.6, 19.6], "secC": [20.7, 28.7],
+    "doors": [3.7, 8.3, 13.7, 17.5, 22.8, 26.6], "doorW": 1.5, "doorH": 2.05
+  },
+  "station": {
+    "halfW": 3.0, "floorY": 0.9, "roofY": 4.0, "bayLen": 30, "bays": 2,
+    "hallLen": 12, "rampLen": 7, "stairLen": 7.5, "deckY": 4.7, "deckW": 3.2,
+    "gateInset": 5.0, "fronts": [29, -1]
+  },
+  "portal": {
+    "galleryLen": 34, "bays": 3, "hallLen": 22, "hallHalfW": 10, "plazaLen": 34
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.log
+tools/.venv
+tools/out
+tests/e2e/out
+__pycache__
+*.pyc
